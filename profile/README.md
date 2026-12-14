@@ -29,14 +29,12 @@ Each part is a written specification with its own conformance suite, and **every
 
 ## Why Obax
 
-| | |
-|---|---|
-| 🧮 **One formula language** | Measures, calculated members, filters, security rules and queries all use the same expressions, with one meaning for empty values and errors. |
-| 📐 **Models as code** | Authors write readable YAML. Tools exchange canonical JSON, defined by a JSON Schema. A digest identifies exactly what a model defines, so saved queries know which model they were made for. |
-| 🧊 **Cell sets as results** | Every query answers with axes, totals and cells. Tables, CSV and Arrow are projections of that one result. |
-| 🪜 **Clear conformance levels** | Every feature has a level from 0 to 3. Level 1 features are defined by an expansion into level 0, so a small engine with the published rewriter in front of it answers them too. |
-| 🔐 **Security in the model** | Roles, row filters, object and cell security, and masked members. What a caller may not see behaves exactly as if it did not exist. |
-| 🔁 **Interoperable by design** | Converters work from the canonical form, never rename silently, and report every loss. |
+- 🧮 **One formula language** — Measures, calculated members, filters, security rules and queries all use the same expressions, with one meaning for empty values and errors.
+- 📐 **Models as code** — Authors write readable YAML. Tools exchange canonical JSON, defined by a JSON Schema. A digest identifies exactly what a model defines, so saved queries know which model they were made for.
+- 🧊 **Cell sets as results** — Every query answers with axes, totals and cells. Tables, CSV and Arrow are projections of that one result.
+- 🪜 **Clear conformance levels** — Every feature has a level from 0 to 3. Level 1 features are defined by an expansion into level 0, so a small engine with the published rewriter in front of it answers them too.
+- 🔐 **Security in the model** — Roles, row filters, object and cell security, and masked members. What a caller may not see behaves exactly as if it did not exist.
+- 🔁 **Interoperable by design** — Converters work from the canonical form, never rename silently, and report every loss.
 
 ## The specifications
 
@@ -47,24 +45,24 @@ Each part is a written specification with its own conformance suite, and **every
   </picture>
 </p>
 
-| | Specification | What it defines |
-|---|---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obax-formula-icon-dark.svg"><img src="assets/obax-formula-icon-light.svg" width="26" alt=""></picture> | **obax-formula** | One expression language for every place that computes: types, evaluation context, empty values and errors, partial evaluation, the function library |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obax-model-icon-dark.svg"><img src="assets/obax-model-icon-light.svg" width="26" alt=""></picture> | **obax-model** | The model language: storage, data and access layers, dimensions, hierarchies, cubes, measures, calculations, security and translations |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obax-ql-icon-dark.svg"><img src="assets/obax-ql-icon-light.svg" width="26" alt=""></picture> | **obax-ql** | The query language: a cube, a subcube, query-scoped definitions, axes and a slicer, with results as cell sets. Text and JSON are two encodings of one tree |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obax-connect-icon-dark.svg"><img src="assets/obax-connect-icon-light.svg" width="26" alt=""></picture> | **obax-connect** | The access layer: the operations an engine offers (metadata, members, queries, drillthrough, sessions), their payloads and meaning, and the interface engines implement |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obax-api-icon-dark.svg"><img src="assets/obax-api-icon-light.svg" width="26" alt=""></picture> | **obax-api** | The HTTP binding of those operations: paths, methods, headers, status codes and result formats |
+| Specification | What it defines |
+|---|---|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obax-formula-icon-dark.svg"><img src="assets/obax-formula-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obax&#8209;formula** | One expression language for every place that computes: types, evaluation context, empty values and errors, partial evaluation, the function library |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obax-model-icon-dark.svg"><img src="assets/obax-model-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obax&#8209;model** | The model language: storage, data and access layers, dimensions, hierarchies, cubes, measures, calculations, security and translations |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obax-ql-icon-dark.svg"><img src="assets/obax-ql-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obax&#8209;ql** | The query language: a cube, a subcube, query-scoped definitions, axes and a slicer, with results as cell sets. Text and JSON are two encodings of one tree |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obax-connect-icon-dark.svg"><img src="assets/obax-connect-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obax&#8209;connect** | The access layer: the operations an engine offers (metadata, members, queries, drillthrough, sessions), their payloads and meaning, and the interface engines implement |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obax-api-icon-dark.svg"><img src="assets/obax-api-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obax&#8209;api** | The HTTP binding of those operations: paths, methods, headers, status codes and result formats |
 
 ## Reference implementations
 
-| | Package | Role |
-|---|---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxpy-core-icon-dark.svg"><img src="assets/obaxpy-core-icon-light.svg" width="26" alt=""></picture> | **obaxpy-core** | Parsers, canonical forms, the model loader, the formula checker, the level 1 rewriter, model identity |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxpy-connect-icon-dark.svg"><img src="assets/obaxpy-connect-icon-light.svg" width="26" alt=""></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxts-connect-icon-dark.svg"><img src="assets/obaxts-connect-icon-light.svg" width="26" alt=""></picture> | **obaxpy-connect** · **obaxts-connect** | Client libraries, in Python and TypeScript: connections, metadata, paging, caching, a query builder, result decoding |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxpy-engine-icon-dark.svg"><img src="assets/obaxpy-engine-icon-light.svg" width="26" alt=""></picture> | **obaxpy-engine** | The reference engine: loads a model, evaluates queries and formulas, compiles to SQL, produces cell sets |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxpy-server-icon-dark.svg"><img src="assets/obaxpy-server-icon-light.svg" width="26" alt=""></picture> | **obaxpy-server** | An HTTP server for obax-api over any engine |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxpy-convert-icon-dark.svg"><img src="assets/obaxpy-convert-icon-light.svg" width="26" alt=""></picture> | **obaxpy-convert** | Converters between obax-model and other model formats, with loss reports |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxts-grid-icon-dark.svg"><img src="assets/obaxts-grid-icon-light.svg" width="26" alt=""></picture> | **obaxts-grid** | A pivot grid for the web, built on obaxts-connect |
+| Package | Role |
+|---|---|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxpy-core-icon-dark.svg"><img src="assets/obaxpy-core-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obaxpy&#8209;core** | Parsers, canonical forms, the model loader, the formula checker, the level 1 rewriter, model identity |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxpy-connect-icon-dark.svg"><img src="assets/obaxpy-connect-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obaxpy&#8209;connect**<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxts-connect-icon-dark.svg"><img src="assets/obaxts-connect-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obaxts&#8209;connect** | Client libraries, in Python and TypeScript: connections, metadata, paging, caching, a query builder, result decoding |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxpy-engine-icon-dark.svg"><img src="assets/obaxpy-engine-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obaxpy&#8209;engine** | The reference engine: loads a model, evaluates queries and formulas, compiles to SQL, produces cell sets |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxpy-server-icon-dark.svg"><img src="assets/obaxpy-server-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obaxpy&#8209;server** | An HTTP server for obax-api over any engine |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxpy-convert-icon-dark.svg"><img src="assets/obaxpy-convert-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obaxpy&#8209;convert** | Converters between obax-model and other model formats, with loss reports |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/obaxts-grid-icon-dark.svg"><img src="assets/obaxts-grid-icon-light.svg" width="22" height="22" align="center" alt=""></picture>&nbsp;**obaxts&#8209;grid** | A pivot grid for the web, built on obaxts-connect |
 
 ## Status
 
